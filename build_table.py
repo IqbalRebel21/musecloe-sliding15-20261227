@@ -270,8 +270,8 @@ def main():
         for name, table in sections:
             f.write(f"[{name}] {len(table)}\n")
             encoded = base64.b64encode(zlib.compress(table, 9)).decode()
-            for i in range(0, len(encoded), 100):
-                f.write(encoded[i:i + 100] + "\n")
+            for i in range(0, len(encoded), 1000):
+                f.write(encoded[i:i + 1000] + "\n")
     print("wrote", path, os.path.getsize(path), "bytes")
 
 
